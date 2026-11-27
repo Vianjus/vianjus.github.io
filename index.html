@@ -1,120 +1,352 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
-    <title>Currículo | Vinícius Nunes</title>
-    
-    <!-- Script do Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Caso ainda tenha estilos próprios, pode manter este link -->
-    <link rel="stylesheet" href="./css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinícius Nunes | Desenvolvedor e Analista de Dados</title>
+<meta name="description" content="Portfólio de Vinícius Nunes dos Anjos: desenvolvimento web, dados e otimização. Estudante de Ciência da Computação na UFOP.">
+<meta name="theme-color" content="#1F2D2A">
+<link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Aplica o tema antes de pintar a página (evita "flash")
+  try {
+    const t = localStorage.getItem('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+</script>
+<style>
+:root{--bg:#EDEEE9;--surface:#F8F8F5;--text:#1F2926;--muted:#56625E;--line:#D2D6CE;--gold:#8A6700;--gold-soft:#E9DFC0;--side:#1F2D2A;--side-text:#E6E8E3;--side-muted:#9FB0AA;--gold-side:#E0B94A}
+[data-theme="dark"]{--bg:#141A18;--surface:#1B2321;--text:#E6E8E3;--muted:#9AA6A1;--line:#2C3733;--gold:#E0B94A;--gold-soft:#3A3318}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 "IBM Plex Sans",system-ui,sans-serif;transition:background .25s,color .25s}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-side);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;left:-9999px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold-side);z-index:50}
+
+.layout{display:grid;grid-template-columns:20rem 1fr;max-width:72rem;margin:0 auto;min-height:100vh}
+aside{background:var(--side);color:var(--side-text);padding:2.5rem 1.75rem;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:1.75rem}
+.id{text-align:center}
+.foto{width:9rem;height:9rem;border-radius:50%;object-fit:cover;border:3px solid var(--gold-side);background:#fff;display:block;margin:0 auto}
+.cargo{text-wrap:balance}
+aside h1{font-size:1.65rem;font-weight:800;margin-top:1.1rem}
+.cargo{color:var(--gold-side);font-weight:500;min-height:1.7em;margin-top:.35rem}
+.cargo::after{content:"";display:inline-block;width:2px;height:1.05em;background:currentColor;margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+aside h2{font-size:1rem;font-weight:600;color:var(--side-muted);margin-bottom:.6rem}
+.contatos{list-style:none;padding:0;display:grid;gap:.4rem}
+.copiar{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:.6rem;align-items:center;width:100%;padding:.45rem .6rem;border-radius:8px;font-size:.92rem;word-break:break-all;transition:background .15s}
+.copiar:hover{background:rgba(255,255,255,.08)}
+.copiar:focus-visible{outline:3px solid var(--gold-side)}
+.copiar small{margin-left:auto;color:var(--side-muted);font-size:.75rem;white-space:nowrap}
+.gh{display:flex;align-items:center;gap:.6rem;text-decoration:none;padding:.45rem .6rem;border-radius:8px}
+.gh:hover{background:rgba(255,255,255,.08)}
+.gh svg{width:1.4rem;height:1.4rem;fill:currentColor}
+.acoes{margin-top:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{cursor:pointer;font:500 .9rem "IBM Plex Sans",sans-serif;color:var(--side-text);background:transparent;border:1px solid rgba(255,255,255,.28);padding:.5rem .85rem;border-radius:999px;transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(255,255,255,.1);border-color:var(--gold-side)}
+
+main{padding:0 2.5rem 4rem;min-width:0}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:.4rem;flex-wrap:wrap;padding:1rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+nav a{text-decoration:none;font-weight:500;font-size:.92rem;color:var(--muted);padding:.35rem .8rem;border-radius:999px;transition:background .15s,color .15s}
+nav a:hover{color:var(--text)}
+nav a.ativo{background:var(--gold-soft);color:var(--text)}
+section{padding:2rem 0 .5rem}
+section>h2{font-size:1.7rem;font-weight:800;margin-bottom:1rem;padding-left:.8rem;border-left:5px solid var(--gold-side)}
+.lead{font-size:1.15rem;max-width:42rem}
+.grupo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.9rem}
+.grupo b{width:12rem;font-weight:500;color:var(--muted);font-size:.95rem}
+.chip{background:var(--surface);border:1px solid var(--line);padding:.25rem .8rem;border-radius:999px;font-size:.92rem;transition:border-color .15s,transform .15s}
+.chip:hover{border-color:var(--gold);transform:translateY(-2px)}
+
+.dest{display:grid;gap:1rem;margin-bottom:2.2rem}
+.proj{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold-side);border-radius:12px;padding:1.2rem 1.3rem;display:grid;gap:.7rem}
+.proj-topo{display:flex;gap:.75rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.proj h3{font-size:1.25rem}
+.proj p{color:var(--muted)}
+.selo{background:var(--gold-soft);border:1px solid var(--gold);color:var(--text);font-size:.8rem;font-weight:500;padding:.15rem .65rem;border-radius:999px;white-space:nowrap}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tags .chip{font-size:.82rem;padding:.1rem .65rem}
+.links{display:flex;gap:1.3rem;flex-wrap:wrap;font-weight:500}
+.links a{color:var(--gold)}
+.sub{font-size:1.15rem;margin-bottom:.8rem}
+.filtros{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.filtros button{cursor:pointer;font:500 .88rem "IBM Plex Sans",sans-serif;background:transparent;color:var(--muted);border:1px solid var(--line);padding:.3rem .8rem;border-radius:999px}
+.filtros button[aria-pressed="true"]{background:var(--gold-soft);color:var(--text);border-color:var(--gold)}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem}
+.repo{display:flex;flex-direction:column;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;text-decoration:none;transition:border-color .15s,transform .15s}
+.repo:hover{border-color:var(--gold);transform:translateY(-3px)}
+.repo h3{font-size:1.05rem;word-break:break-word}
+.repo p{font-size:.9rem;color:var(--muted);flex:1}
+.repo footer{display:flex;gap:.9rem;font-size:.82rem;color:var(--muted)}
+.sk{min-height:8rem;background:linear-gradient(90deg,var(--surface) 25%,var(--line) 50%,var(--surface) 75%);background-size:200% 100%;border-radius:12px;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.aviso{color:var(--muted);grid-column:1/-1}
+.aviso a{color:var(--gold);font-weight:500}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;transition:border-color .15s}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--gold);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary h3{font-size:1.1rem}
+summary span{display:block;font-size:.9rem;color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-weight:400;margin-top:.15rem}
+.corpo{padding:0 1.2rem 1.2rem;color:var(--muted)}
+.corpo em{color:var(--gold);font-style:normal;font-weight:500}
+footer.rodape{margin-top:3rem;color:var(--muted);font-size:.85rem}
+
+#toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,2rem);background:var(--side);color:var(--side-text);padding:.6rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;border:1px solid var(--gold-side)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto;align-items:center;text-align:center}
+  .contatos,.acoes{justify-content:center;width:100%}
+  .copiar{justify-content:center}
+  main{padding:0 1.25rem 3rem}
+  .grupo b{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  #progress,nav,.acoes,.filtros,.mais,#toast{display:none!important}
+  .layout{display:block}aside{position:static;height:auto;color:#000;background:#fff;padding:0}
+  aside h2,.cargo{color:#333}body{background:#fff;color:#000}
+  details{break-inside:avoid}details>*{display:block}
+}
+</style>
 </head>
-<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex items-center justify-center p-4 md:p-10">
+<body>
+<div id="progress"></div>
+<a class="sr" href="#perfil">Pular para o conteúdo</a>
 
-    <!-- Container Principal do Currículo -->
-    <div class="max-w-4xl w-full bg-white shadow-2xl rounded-2xl overflow-hidden flex flex-col md:flex-row">
-        
-        <!-- Barra Lateral (Perfil e Contato) -->
-        <aside class="bg-blue-600 text-white p-8 flex flex-col items-center md:w-1/3">
-            <img src="./images/profile_photo.jpeg" alt="Foto de Perfil de Vinícius" 
-                 class="w-40 h-40 rounded-full border-4 border-blue-300 shadow-lg object-cover bg-white mb-4"/>
-            
-            <h1 class="text-2xl font-bold text-center mb-1">Vinícius Nunes dos Anjos</h1>
-            <h3 class="text-blue-200 text-md font-medium text-center mb-6">Desenvolvedor e Analista de Dados</h3>
-            
-            <!-- Contato -->
-            <div class="w-full mb-6">
-                <h4 class="text-lg font-bold border-b border-blue-400 pb-1 mb-3">Contato</h4>
-                <ul class="space-y-2 text-sm text-blue-100">
-                    <li>📍 Ouro Preto, MG</li>
-                    <li>📧 vinicius.anjos.nunes@gmail.com</li>
-                    <li>📱 (38) 99241-1612</li>
-                </ul>
-            </div>
-
-            <!-- Redes Sociais -->
-            <div class="w-full">
-                <h4 class="text-lg font-bold border-b border-blue-400 pb-1 mb-3">Redes</h4>
-                <a href="https://github.com/Vianjus" target="_blank" class="flex items-center gap-3 text-blue-100 hover:text-white transition-colors" title="Meu GitHub">
-                    <img src="https://i.pinimg.com/474x/d0/4f/ac/d04facd5c90ee22861bb85ef67e32ad6.jpg" alt="Logo GitHub" class="w-8 h-8 rounded-full border border-white"/>
-                    <span>github.com/Vianjus</span>
-                </a>
-            </div>
-        </aside>
-
-        <!-- Seção Principal (Conteúdo) -->
-        <main class="p-8 md:w-2/3 space-y-8">
-            
-            <!-- Resumo Profissional -->
-            <section>
-                <h2 class="text-2xl font-bold text-gray-700 mb-3 border-b-2 border-blue-500 pb-1 inline-block">Perfil Profissional</h2>
-                <p class="text-gray-600 leading-relaxed">
-                    Desenvolvedor focado na criação de interfaces web. Tenho facilidade em aprender novas tecnologias e busco minha primeira oportunidade (ou novos desafios) na área de programação para aplicar meus conhecimentos de forma prática e agregar valor à equipe.
-                </p>
-            </section>
-
-            <!-- Habilidades -->
-            <section>
-                <h2 class="text-2xl font-bold text-gray-700 mb-3 border-b-2 border-blue-500 pb-1 inline-block">Habilidades Técnicas</h2>
-                <div class="flex flex-wrap gap-2 mt-2">
-                    <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Web</span>
-                    <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Python</span>
-                    <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">C++</span>
-                    <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Git / GitHub</span>
-                </div>
-            </section>
-
-            <!-- Experiência -->
-            <section>
-                <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b-2 border-blue-500 pb-1 inline-block">Experiência Profissional</h2>
-                <div class="mb-4">
-                    <h3 class="text-lg font-bold text-gray-800">Diretor e Desenvolvedor</h3>
-                    <p class="text-blue-600 font-medium">Empresa Júnior Voluta SD</p>
-                    <p class="text-gray-500 text-sm mb-1">2022 - 2024</p>
-                    <p class="text-gray-600 text-sm">
-                        Desenvolvi páginas e aplicações web responsivas utilizando React, Nodejs e Wordpress. Fui Diretor de Projetos e de Gestão Interna. 
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b-2 border-blue-500 pb-1 inline-block">Experiência Acadêmica</h2>
-                <div class="mb-4">
-                    <h3 class="text-lg font-bold text-gray-800">Iniciação Científica</h3>
-                    <p class="text-blue-600 font-medium">Desenho Hierárquico de Grafos com Minimização de Cruzamentos Utilizando o Método Parallel Tempering</p>
-                    <p class="text-gray-500 text-sm mb-1">2026</p>
-                    <p class="text-gray-600 text-sm">
-                        Fiz uma IC na área de otimização com o Professor Doutor Marco Antônio, para aplicação e teste de viabilidade do uso da metaheurística Parallel Tempering para o problema de OSCM. 
-                    </p>
-                </div>
-            </section>
-
-
-            <!-- Formação -->
-            <section>
-                <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b-2 border-blue-500 pb-1 inline-block">Formação Acadêmica</h2>
-                <div>
-                    <h3 class="text-lg font-bold text-gray-800">Ciência da Computação</h3>
-                    <p class="text-blue-600 font-medium">UFOP</p>
-                    <p class="text-gray-500 text-sm">Conclusão: Previsão 2027</p>
-                </div>
-            </section>
-
-            <!-- Interesses -->
-            <section>
-                <h2 class="text-2xl font-bold text-gray-700 mb-3 border-b-2 border-orange-500 pb-1 inline-block">Interesses</h2>
-                <ul class="list-disc list-inside text-gray-600 space-y-2 text-sm">
-                    <li><strong>Jogos:</strong> Acompanhamento do cenário competitivo (e-sports), jogos online e narrativos.</li>
-                    <li><strong>Academia:</strong> Prático regularmente, foco em ganho muscular e condicionamento físico.</li>
-                    <li><strong>Tecnologia:</strong> Acompanhar as últimas tendências e tecnologias de ponta de IA a jogos.</li>
-                </ul>
-            </section>
-
-        </main>
+<div class="layout">
+  <aside>
+    <div class="id">
+      <img class="foto" src="./images/profile_photo.jpeg" alt="Foto de Vinícius Nunes">
+      <h1>Vinícius Nunes dos Anjos</h1>
+      <p class="cargo" id="cargo" aria-label="Desenvolvedor e Analista de Dados"></p>
     </div>
+
+    <div>
+      <h2>Contato</h2>
+      <ul class="contatos">
+        <li><button class="copiar" data-copia="vinicius.anjos.nunes@gmail.com" data-msg="E-mail copiado">📧 vinicius.anjos.nunes@gmail.com <small>copiar</small></button></li>
+        <li><button class="copiar" data-copia="(38) 99241-1612" data-msg="Telefone copiado">📱 (38) 99241-1612 <small>copiar</small></button></li>
+        <li class="copiar" style="cursor:default">📍 Ouro Preto, MG</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Redes</h2>
+      <a class="gh" href="https://github.com/Vianjus" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        github.com/Vianjus
+      </a>
+      <a class="gh" href="https://www.linkedin.com/in/viniciusanjosnunes/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        linkedin.com/in/viniciusanjosnunes
+      </a>
+    </div>
+
+    <div class="acoes">
+      <button class="btn" id="tema" aria-label="Alternar tema claro/escuro">🌓 Tema</button>
+      <button class="btn" onclick="window.print()">🖨️ Salvar PDF</button>
+    </div>
+  </aside>
+
+  <main>
+    <nav aria-label="Seções">
+      <a href="#perfil">Perfil</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#repos-sec">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+    </nav>
+
+    <section id="perfil">
+      <h2>Perfil profissional</h2>
+      <p class="lead">Estudante de Ciência da Computação na UFOP (formatura prevista para 2027) e estagiário de desenvolvimento na EloGroup. Crio interfaces e aplicações web com React e Node.js, e tenho experiência com IA generativa e otimização.</p>
+      <p class="lead" style="margin-top:.9rem;color:var(--muted)">Minha trajetória vai da gestão de projetos em empresa júnior à pesquisa de iniciação científica, e agora ao dia a dia de um time de tecnologia. Aprendo rápido e gosto de transformar problemas reais em soluções que funcionam.</p>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades técnicas</h2>
+      <div class="grupo"><b>Linguagens</b><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div>
+      <div class="grupo"><b>Desenvolvimento web</b><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">React</span><span class="chip">Node.js</span></div>
+      <div class="grupo"><b>Dados, IA e otimização</b><span class="chip">IA generativa</span><span class="chip">Metaheurísticas</span></div>
+      <div class="grupo"><b>Ferramentas e infraestrutura</b><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span></div>
+    </section>
+
+    <section id="repos-sec">
+      <h2>Projetos</h2>
+      <div class="dest">
+        <article class="proj">
+          <div class="proj-topo">
+            <h3>Vértice Retail: analytics e classificador de atendimento com IA</h3>
+            <span class="selo">Premiado no bootcamp</span>
+          </div>
+          <p>Case desenvolvido no Bootcamp de GenAI da EloGroup. Reúne o diagnóstico financeiro e operacional (vendas, clientes, marketing, estoque e atendimento) e uma prova de conceito de classificador de chamados com LLM e saída estruturada. Na PoC, a triagem caiu de mais de 2 horas (manual) para menos de 2 segundos.</p>
+          <div class="tags"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">LangChain</span><span class="chip">Pydantic</span><span class="chip">LLM</span></div>
+          <div class="links"><a href="https://github.com/Vianjus/Case_Vertice_Retail" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+        </article>
+        <article class="proj">
+          <div class="proj-topo">
+            <h3>Guia de Repúblicas</h3>
+            <span class="selo">Projeto em equipe</span>
+          </div>
+          <p>Trabalho prático de Engenharia de Software 2 na UFOP: um site mostruário das repúblicas de Ouro Preto, feito por uma equipe de sete pessoas, com as tarefas organizadas em issues e no Project do GitHub.</p>
+          <div class="tags"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">Git</span></div>
+          <div class="links">
+            <a href="https://github.com/Vianjus/guia-de-republicas" target="_blank" rel="noopener">Ver código no GitHub</a>
+            <a href="https://github.com/Vianjus/guia-de-republicas/blob/main/docs/Documenta%C3%A7%C3%A3o_Guia_de_Rep%C3%BAblicas.pdf" target="_blank" rel="noopener">Documentação (PDF)</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="mais">
+        <h3 class="sub">Mais no GitHub</h3>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por linguagem"></div>
+        <div class="repos" id="repos" aria-live="polite">
+          <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <h2>Experiência</h2>
+      <details open>
+        <summary><h3>Estagiário de Desenvolvimento<span>EloGroup · atual</span></h3></summary>
+        <div class="corpo">Entrei no time após participar do <em>Bootcamp de GenAI da EloGroup</em>, onde fui premiado pela participação e pela entrega do case ao final do programa. O bootcamp reuniu aprendizado prático e a construção de soluções reais com IA generativa.</div>
+      </details>
+      <details>
+        <summary><h3>Diretor e Desenvolvedor<span>Empresa Júnior Voluta SD · 2022 a 2024</span></h3></summary>
+        <div class="corpo">Desenvolvi páginas e aplicações web responsivas com React, Node.js e WordPress. Atuei como <em>Diretor de Projetos</em> e <em>Diretor de Gestão Interna</em>.</div>
+      </details>
+      <details>
+        <summary><h3>Iniciação Científica<span>Otimização · 2026</span></h3></summary>
+        <div class="corpo"><em>Desenho hierárquico de grafos com minimização de cruzamentos utilizando o método Parallel Tempering.</em> Pesquisa com o Prof. Dr. Marco Antônio para aplicar e testar a viabilidade da metaheurística Parallel Tempering no problema OSCM.</div>
+      </details>
+    </section>
+
+    <section id="formacao">
+      <h2>Formação e idiomas</h2>
+      <details open>
+        <summary><h3>Ciência da Computação<span>UFOP · conclusão prevista para 2027</span></h3></summary>
+      </details>
+      <details open>
+        <summary><h3>Inglês avançado<span>NWL Idiomas · mais de 6 anos de curso</span></h3></summary>
+      </details>
+    </section>
+
+        <footer class="rodape">© <span id="ano"></span> Vinícius Nunes dos Anjos</footer>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#ano').textContent = new Date().getFullYear();
+
+/* Tema claro/escuro (lembra a escolha no navegador) */
+$('#tema').onclick = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('tema', t); } catch (e) {}
+};
+
+/* Efeito de digitação no cargo */
+const cargo = $('#cargo');
+const frases = ['Estagiário de Desenvolvimento na EloGroup', 'Desenvolvedor Web', 'Analista de Dados', 'Estudante de Ciência da Computação'];
+if (reduz) cargo.textContent = frases[0];
+else {
+  let f = 0, c = 0, apagando = false;
+  (function tick() {
+    const txt = frases[f];
+    cargo.textContent = txt.slice(0, c);
+    if (!apagando && c === txt.length) { apagando = true; return setTimeout(tick, 1600); }
+    if (apagando && c === 0) { apagando = false; f = (f + 1) % frases.length; }
+    c += apagando ? -1 : 1;
+    setTimeout(tick, apagando ? 35 : 75);
+  })();
+}
+
+/* Copiar contato com aviso */
+const toast = $('#toast');
+let tt;
+document.querySelectorAll('.copiar[data-copia]').forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copia); toast.textContent = b.dataset.msg; }
+  catch (e) { toast.textContent = 'Não consegui copiar. Selecione o texto manualmente.'; }
+  toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800);
+});
+
+/* Barra de progresso de leitura */
+const barra = $('#progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  barra.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100 + '%';
+}, { passive: true });
+
+/* Menu destaca a seção atual (confere a posição a cada rolagem) */
+const links = [...document.querySelectorAll('nav a')];
+const secoes = [...document.querySelectorAll('main section')];
+let alvo = null; // seção clicada no menu, vale até o usuário rolar por conta própria
+function marcar() {
+  const h = document.documentElement;
+  let atual = secoes[0];
+  if (alvo) atual = document.getElementById(alvo);
+  else {
+    for (const s of secoes) if (s.getBoundingClientRect().top <= innerHeight * 0.4) atual = s;
+    if (h.scrollTop + innerHeight >= h.scrollHeight - 4) atual = secoes[secoes.length - 1];
+  }
+  links.forEach(a => {
+    const on = a.hash === '#' + atual.id;
+    a.classList.toggle('ativo', on);
+    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+}
+links.forEach(a => a.addEventListener('click', () => { alvo = a.hash.slice(1); marcar(); }));
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { alvo = null; }, { passive: true }));
+addEventListener('scroll', marcar, { passive: true });
+addEventListener('resize', marcar);
+marcar();
+
+/* Repositórios via API pública do GitHub (funciona no github.io, sem servidor) */
+const USUARIO = 'Vianjus';
+const DESTAQUES = ['case_vertice_retail', 'guia-de-republicas']; // já aparecem em destaque acima
+const OCULTAR = []; // nomes (minúsculos) de repositórios que você não quer mostrar na lista
+const lista = $('#repos'), filtros = $('#filtros');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+function desenhar(repos, lang) {
+  const v = repos.filter(r => lang === 'Todos' || r.language === lang);
+  lista.innerHTML = v.map(r => `
+    <a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+      <h3>${esc(r.name)}</h3>
+      <p>${esc(r.description || 'Sem descrição ainda.')}</p>
+      <footer>${r.language ? '<span>' + esc(r.language) + '</span>' : ''}<span>★ ${r.stargazers_count}</span></footer>
+    </a>`).join('');
+}
+fetch(`https://api.github.com/users/${USUARIO}/repos?sort=updated&per_page=30`)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(todos => {
+    const repos = todos.filter(r => !r.fork && ![...DESTAQUES, ...OCULTAR].includes(r.name.toLowerCase())).slice(0, 12);
+    if (!repos.length) { $('.mais').hidden = true; return; }
+    const langs = ['Todos', ...new Set(repos.map(r => r.language).filter(Boolean))];
+    filtros.innerHTML = langs.map((l, i) => `<button aria-pressed="${i === 0}">${esc(l)}</button>`).join('');
+    filtros.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      desenhar(repos, b.textContent);
+    };
+    desenhar(repos, 'Todos');
+  })
+  .catch(() => { lista.innerHTML = `<p class="aviso">Não foi possível carregar os projetos agora. <a href="https://github.com/${USUARIO}" target="_blank" rel="noopener">Abra meu GitHub</a> para vê-los.</p>`; });
+</script>
 </body>
 </html>
